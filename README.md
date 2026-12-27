@@ -5,7 +5,7 @@
 [![License](https://img.shields.io/github/license/wunian-dev/desknote?style=flat-square&color=7c6bd9)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-7c6bd9?style=flat-square)](#下载)
 
-<p align="center"><img src="app-icon.png" width="96" alt="DeskNote" /></p>
+<p align="center"><img src=".github/splash.png" alt="DeskNote" /></p>
 
 桌面常驻的悬浮备忘画板 / 待办 / 提醒工具。随时把想到的事「钉」在桌面：打字、粘贴图片、拖入图片、手写都能记，贴边自动缩成小条，可设为窗口置顶。
 
@@ -50,6 +50,36 @@ npm run tauri build    # 打包（NSIS 安装包 + release exe）
 ## 版本记录
 
 - **0.2.0**：首版发布（安装版 + 便携版）。双模式、多画板、多种记录方式、手写板、贴边吸附、紧凑条、三主题、完成→历史、双击编辑、持续闹铃提醒（可调周期/时长）、跨画板红标与提醒跳转、内置示例画板。
+
+
+## 常见问题（FAQ）
+
+**Q：数据保存在哪里？**
+
+A：默认存于 %APPDATA%\com.wunian.desknote\store.json 与 images\ 目录；设置页可切换缓存目录，从旧版 com.wunian.memoboard 升级会自动沿用旧数据。
+
+**Q：关闭窗口会直接退出吗？**
+
+A：不会默认退出。可在设置中选择「最小化到托盘」或「退出」，托盘右键菜单可随时恢复或退出。
+
+**Q：贴边吸附后如何解除？**
+
+A：将悬浮条往屏幕内侧拖动约 64px 即可解除吸附；吸上下边变扁时会自动切换为单行紧凑条。
+
+**Q：到点提醒一直响怎么关闭？**
+
+A：点击红色铃铛即可解除当前告警；提醒的循环周期与单次时长可在设置页调整。
+
+**Q：支持多个画板吗？**
+
+A：支持通过顶栏下拉切换、就地新建与命名、重命名及删除画板，历史记录按画板分组展示。
+
+## 路线图
+
+- 更多主题与工作模式外观自定义
+- 待办数据导入 / 导出与手动备份
+- 多显示器与高分屏适配优化
+- 提醒音效自定义
 
 ## License
 
