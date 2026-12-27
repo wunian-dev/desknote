@@ -1,5 +1,12 @@
 # DeskNote
 
+[![Release](https://img.shields.io/github/v/release/wunian-dev/desknote?style=flat-square&color=7c6bd9)](https://github.com/wunian-dev/desknote/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/wunian-dev/desknote/total?style=flat-square&color=7c6bd9)](https://github.com/wunian-dev/desknote/releases)
+[![License](https://img.shields.io/github/license/wunian-dev/desknote?style=flat-square&color=7c6bd9)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-7c6bd9?style=flat-square)](#下载)
+
+<p align="center"><img src="app-icon.png" width="96" alt="DeskNote" /></p>
+
 桌面常驻的悬浮备忘画板 / 待办 / 提醒工具。随时把想到的事「钉」在桌面：打字、粘贴图片、拖入图片、手写都能记，贴边自动缩成小条，可设为窗口置顶。
 
 > 纯本地 Tauri 2 桌面应用（Rust + React + TypeScript），无账号、不联网、不同步。
@@ -46,4 +53,4 @@ npm run tauri build    # 打包（NSIS 安装包 + release exe）
 
 ## License
 
-MIT
+[MIT](LICENSE)。可自由使用、修改、分发；衍生作品无需以相同协议开源，软件按「现状」提供，不附带任何担保。
