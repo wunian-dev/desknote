@@ -15,7 +15,7 @@
 
 | 版本 | 安装版 | 便携版（免安装） |
 |---|---|---|
-| 0.2.0 | [DeskNote-0.2.0-Setup.exe](https://github.com/wunian-dev/desknote/releases/latest/download/DeskNote-0.2.0-Setup.exe) | [DeskNote-0.2.0-Portable.exe](https://github.com/wunian-dev/desknote/releases/latest/download/DeskNote-0.2.0-Portable.exe) |
+| 0.3.0 | [DeskNote-0.3.0-Setup.exe](https://github.com/wunian-dev/desknote/releases/latest/download/DeskNote-0.3.0-Setup.exe) | [DeskNote-0.3.0-Portable.exe](https://github.com/wunian-dev/desknote/releases/latest/download/DeskNote-0.3.0-Portable.exe) |
 
 - 安装版：NSIS 安装包（当前用户，无需管理员权限），自动装好快捷方式。
 - 便携版：单个 exe，放哪都能跑，数据同样存在本机数据目录。

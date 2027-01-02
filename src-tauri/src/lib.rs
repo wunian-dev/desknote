@@ -881,11 +881,39 @@ fn build_tray(app: &AppHandle) -> tauri::Result<()> {
     Ok(())
 }
 
+
+#[cfg(target_os = "windows")]
+mod win32_show {
+    use core::ffi::c_void;
+    #[link(name = "user32")]
+    extern "system" {
+        pub fn ShowWindow(hwnd: *mut c_void, ncmdshow: i32) -> i32;
+        pub fn SetForegroundWindow(hwnd: *mut c_void) -> i32;
+        pub fn BringWindowToTop(hwnd: *mut c_void) -> i32;
+    }
+    pub const SW_SHOW: i32 = 5;
+    pub const SW_RESTORE: i32 = 9;
+}
+
 fn show_main(app: &AppHandle) {
     if let Some(w) = app.get_webview_window("main") {
+        #[cfg(target_os = "windows")]
+        if let Ok(h) = w.hwnd() {
+            let raw = h.0 as *mut core::ffi::c_void;
+            unsafe {
+                win32_show::ShowWindow(raw, win32_show::SW_SHOW);
+                win32_show::ShowWindow(raw, win32_show::SW_RESTORE);
+                win32_show::BringWindowToTop(raw);
+            }
+        }
         let _ = w.unminimize();
         let _ = w.show();
         let _ = w.set_focus();
+        #[cfg(target_os = "windows")]
+        if let Ok(h) = w.hwnd() {
+            let raw = h.0 as *mut core::ffi::c_void;
+            unsafe { win32_show::SetForegroundWindow(raw); }
+        }
     }
 }
 
@@ -895,6 +923,10 @@ pub fn run() {
     let initial = store_ops::load();
 
     tauri::Builder::default()
+        // 单实例插件最先注册：第二实例在打开数据存储前退出，回调复用托盘显示主窗逻辑（含 Win32 双保险）
+        .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
+            show_main(app);
+        }))
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_notification::init())
         .manage(AppState {
